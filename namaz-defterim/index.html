@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namaz Defterim: Kaza Namazı Takibi ve Hesaplama Uygulaması</title>
+<meta name="description" content="Kaza namazı borcunuzu hesaplayın, kıldıkça azaldığını görün. 5 vakit namaz, vitr, kaza orucu ve nafile namaz takibi; Diyanet namaz vakitleri. Ücretsiz Android uygulaması.">
+<link rel="canonical" href="https://doganbeyapps.com/namaz-defterim/">
+<meta name="theme-color" content="#0b1a3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doğanbey Apps">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Namaz Defterim: Kaza Namazı Takibi ve Hesaplama">
+<meta property="og:description" content="Kaza namazı ve kaza orucu borcunuzu hesaplayın, 5 vakit namazınızı tek dokunuşla takip edin.">
+<meta property="og:url" content="https://doganbeyapps.com/namaz-defterim/">
+<meta property="og:image" content="https://doganbeyapps.com/assets/img/og-namaz-defterim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-play-app" content="app-id=com.osmandoganbey.namazdefteri">
+<link rel="icon" type="image/png" href="/assets/img/namaz-defterim.png">
+<link rel="apple-touch-icon" href="/assets/img/namaz-defterim.png">
+<link rel="stylesheet" href="/assets/css/sayfa.css">
+<style>:root{--accent:#2563eb}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://doganbeyapps.com/namaz-defterim/#app",
+      "name": "Namaz Defterim",
+      "alternateName": ["Namaz Defteri", "Kaza Namazı Takibi"],
+      "description": "Kaza namazı hesaplama ve takip uygulaması: 5 vakit namaz, vitr, kaza orucu ve nafile namaz takibi, Diyanet namaz vakitleri.",
+      "operatingSystem": "Android",
+      "applicationCategory": "LifestyleApplication",
+      "inLanguage": ["tr", "en"],
+      "url": "https://doganbeyapps.com/namaz-defterim/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.osmandoganbey.namazdefteri",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.osmandoganbey.namazdefteri",
+      "image": "https://doganbeyapps.com/assets/img/namaz-defterim.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+      "author": { "@id": "https://doganbeyapps.com/#org" },
+      "publisher": { "@id": "https://doganbeyapps.com/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Doğanbey Apps", "item": "https://doganbeyapps.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Namaz Defterim", "item": "https://doganbeyapps.com/namaz-defterim/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Kaza namazı borcu nasıl hesaplanır?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Namaz kılmakla yükümlü olduğunuz yaştan (ergenlik) itibaren namaz kılmadığınız gün sayısı bulunur. Her gün için sabah, öğle, ikindi, akşam ve yatsı farzları ile vitr olmak üzere 6 namaz kaza borcu yazılır. Kadınlar için hayız ve nifas günleri bu hesaptan düşülür. Namaz Defterim bu hesabı sizin için yapar." } },
+        { "@type": "Question", "name": "Kaza namazı nasıl kılınır?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Kaza namazı, vaktinde kılınamayan farz namazın sonradan kılınmasıdır. Sadece farzlar ve (Hanefi mezhebine göre) vitr kaza edilir; niyet ederken hangi namazın kazası olduğu belirtilir, örneğin 'Niyet ettim, kılmadığım ilk öğle namazının farzını kaza etmeye'. Kerahat vakitleri dışında her zaman kılınabilir." } },
+        { "@type": "Question", "name": "Kaza orucu nasıl takip edilir?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ramazan ayında tutulamayan her gün için bir gün kaza orucu borcu yazılır. Namaz Defterim'de kaza orucu borcunuzu girer, tuttuğunuz her günü işaretlersiniz; kalan gün sayısı otomatik azalır." } },
+        { "@type": "Question", "name": "Namaz Defterim ücretli mi?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Namaz Defterim Google Play'den ücretsiz indirilir ve temel özellikleri ücretsizdir." } },
+        { "@type": "Question", "name": "Günde kaç kaza namazı kılmalıyım?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Bunun için belirli bir sayı yoktur; sürdürebileceğiniz bir hedef seçmek önemlidir. Örneğin her vakit namazıyla birlikte o vaktin bir kazasını kılmak günde 5 kaza demektir ve bir yıllık borç yaklaşık bir yılda biter. Uygulama, seçtiğiniz günlük hedefe göre borcunuzun ne zaman biteceğini gösterir." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo">D</span>Doğanbey Apps</a>
+    <nav>
+      <a href="/namaz-defterim/">Namaz Defterim</a>
+      <a href="/dinamik-zikir/">Dinamik Zikir</a>
+      <a href="/#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap crumbs"><a href="/">Ana sayfa</a> › Namaz Defterim</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="top">
+      <img class="icon" src="/assets/img/namaz-defterim.png" alt="Namaz Defterim uygulama simgesi" width="112" height="112">
+      <div>
+        <h1>Namaz Defterim</h1>
+        <p class="tag">Kaza namazı takibi ve hesaplama uygulaması</p>
+      </div>
+    </div>
+    <p class="lead">Kaza namazı borcunuzu birkaç soruda hesaplayın, kıldığınız her namazla borcun azaldığını görün. Günlük 5 vakit namazınızı, vitrinizi, Ramazan'dan kalan kaza oruçlarınızı ve nafile ibadetlerinizi tek bir defterde tutun.</p>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.osmandoganbey.namazdefteri" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285f4" d="M13.8 12 3.6 22.2c.3.2.8.2 1.2 0l12.4-6.8z"/><path fill="#ea4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0l12.4 6.8-3.4 3.4z"/></svg>
+      <span><small>ÜCRETSİZ İNDİRİN</small><strong>Google Play</strong></span>
+    </a>
+    <div class="shots" aria-label="Namaz Defterim ekran görüntüleri">
+      <img loading="lazy" alt="Namaz Defterim: günlük 5 vakit namaz takibi ekranı" src="https://play-lh.googleusercontent.com/tl1P2isJYdpTUzpeNfEbHuCXpRlzARQiFsQFVcnEZbJo-NNnyi_jvvRBEA8CrE-Zci7AO7Qw-G5WeSRhpGl8=w420">
+      <img loading="lazy" alt="Namaz Defterim: kaza namazı borcu sayaçları" src="https://play-lh.googleusercontent.com/0zQ8gnwmfgQoUSjz2ejVSew0_lJpjaFqj54GmS4Fa_MRmbd_ZaA6qIoVt-AV7brplrrqZ_t4XnVh726ECdawWg=w420">
+      <img loading="lazy" alt="Namaz Defterim: kaza namazı hesaplama sihirbazı" src="https://play-lh.googleusercontent.com/-YTJAbnd0po1d7at1pJcvzTpXbPTukR1gsJPwu5naUknbvf85On9W7CwJjTSjr8gGoS3Ilhe0R6dPFcH6Z9wovs=w420">
+      <img loading="lazy" alt="Namaz Defterim: ibadet takvimi ve istatistikler" src="https://play-lh.googleusercontent.com/hXSy2hKeWNUO9fm3LpEep91k44tnP_Xjn7gp6Hy4o8-LOud_UWCTQ8PsIH7dWP2eYKPEGAbCm6nS4IcYf41QGA=w420">
+      <img loading="lazy" alt="Namaz Defterim: nafile namaz kataloğu" src="https://play-lh.googleusercontent.com/BTrt8BheM26EJQ5TnAhmjvKh9Fo9oLcDHVekqcqc6oCiMhwAG8quJFfB0KScceh6EwBhBIMUK98Rco4oociOKw=w420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="ozellikler">
+    <h2>Namaz Defterim neler yapar?</h2>
+    <ul class="grid">
+      <li><b>🕌 5 vakit namaz takibi</b>Sabah, öğle, ikindi, akşam ve yatsıyı tek dokunuşla işaretleyin. Hangi gün hangi vakti kıldığınız takvimde görünür.</li>
+      <li><b>📿 Kaza namazı hesaplama</b>Hesaplama sihirbazı, namaza başladığınız yaşa ve kılmadığınız süreye göre her vaktin kaza borcunu çıkarır.</li>
+      <li><b>📉 Kaza borcu sayacı</b>Kıldığınız her kaza namazı borçtan düşer. Günlük hedefinize göre borcun ne zaman biteceğini görürsünüz.</li>
+      <li><b>🌙 Vitr ve kaza orucu</b>Vitr namazı ve Ramazan'dan kalan kaza oruçları ayrı sayaçlarda tutulur.</li>
+      <li><b>✨ Nafile namazlar</b>Teheccüd, Duha, Teravih, Hacet, İstihare, Tesbih namazı gibi 20'den fazla nafile namazın kataloğu ve takibi.</li>
+      <li><b>🕰️ Diyanet namaz vakitleri</b>İlçenizi seçin; Diyanet İşleri Başkanlığı vakitleri indirilir ve internetsiz çalışır.</li>
+      <li><b>📊 İstatistik ve takvim</b>Haftalık, aylık ibadet istatistikleri ve geçmiş günlere kayıt ekleme.</li>
+      <li><b>🎨 12 renk teması</b>Gece modu ve göz yormayan sade tasarım.</li>
+    </ul>
+  </section>
+
+  <section id="kaza-namazi-hesaplama">
+    <h2>Kaza namazı borcu nasıl hesaplanır?</h2>
+    <p>Kaza namazı, vaktinde kılınamayan farz namazın sonradan kılınmasıdır. Geçmişte kılınmayan namazları kaza etmek isteyen pek çok kişinin ilk sorusu "ne kadar borcum var?" olur. Yaygın kullanılan hesap şöyledir:</p>
+    <ol class="steps">
+      <li><b>Başlangıç yaşını belirleyin.</b> Namazla yükümlülük ergenlik (buluğ) çağında başlar. Bu yaşı tam bilmiyorsanız ihtiyaten erken bir yaş seçmek tavsiye edilir.</li>
+      <li><b>Namaz kılmadığınız süreyi bulun.</b> Ergenlikten, düzenli namaza başladığınız tarihe kadar geçen yıl sayısını gün sayısına çevirin (1 yıl ≈ 365 gün).</li>
+      <li><b>Kadınlar için özel günleri düşün.</b> Hayız ve nifas (lohusalık) günlerinde namaz kılınmaz ve kazası da yoktur; bu günler toplamdan çıkarılır.</li>
+      <li><b>Her gün için 6 namaz yazın.</b> Sabah, öğle, ikindi, akşam, yatsı farzları ve Hanefi mezhebine göre vacip olan vitr.</li>
+    </ol>
+    <p>Örneğin 5 yıl boyunca namaz kılmamış biri için yaklaşık 5 × 365 = 1.825 gün eder; bu da her vakitten 1.825 kaza namazı demektir. Namaz Defterim'in hesaplama sihirbazı bu adımları sizin için yapar ve sonucu her vakit için ayrı sayaçlara yazar.</p>
+
+    <h3>Bir günlük kaza namazı kaç rekattır?</h3>
+    <p>Kaza edilen namazlar sadece farzlar ve vitrdir; sünnetler kaza edilmez.</p>
+    <table>
+      <tr><th>Namaz</th><th>Kaza edilen rekat</th></tr>
+      <tr><td>Sabah namazı farzı</td><td>2</td></tr>
+      <tr><td>Öğle namazı farzı</td><td>4</td></tr>
+      <tr><td>İkindi namazı farzı</td><td>4</td></tr>
+      <tr><td>Akşam namazı farzı</td><td>3</td></tr>
+      <tr><td>Yatsı namazı farzı</td><td>4</td></tr>
+      <tr><td>Vitr namazı (vacip)</td><td>3</td></tr>
+      <tr><th>Toplam</th><th>20 rekat</th></tr>
+    </table>
+
+    <h3>Kaza namazı nasıl kılınır?</h3>
+    <p>Kaza namazı, aynı vaktin farzı gibi kılınır. Niyet ederken hangi namazın kazası olduğu belirtilir. Borcu çok olan ve tarihlerini bilmeyen kişi için şöyle niyet etmek kolaylık sağlar: <em>"Niyet ettim Allah rızası için, kılmadığım ilk öğle namazının farzını kaza etmeye."</em> Kaza namazları güneş doğarken, tam tepedeyken ve batarken (kerahat vakitleri) dışında günün her saatinde kılınabilir.</p>
+    <p class="box">Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır ve Hanefi mezhebindeki yaygın uygulamayı esas alır. Kendi durumunuz için Diyanet İşleri Başkanlığı'na (Alo 190 Fetva Hattı) veya güvendiğiniz bir hocaya danışmanızı öneririz.</p>
+  </section>
+
+  <section id="kaza-orucu">
+    <h2>Ramazan ve kaza orucu takibi</h2>
+    <p>Ramazan ayında hastalık, yolculuk ya da başka bir sebeple tutulamayan her oruç için bir gün kaza orucu tutulur. Kaza orucu borcu birkaç Ramazan'da birikince kaç gün kaldığını aklınızda tutmak zorlaşır.</p>
+    <p>Namaz Defterim'de kaza orucu borcunuzu bir kez girersiniz; tuttuğunuz her oruç günü işaretlediğinizde kalan gün sayısı azalır. Böylece bir sonraki Ramazan gelmeden borcunuzu kapatmak için ne kadar gününüz kaldığını görürsünüz.</p>
+  </section>
+
+  <section id="nafile">
+    <h2>Nafile namazlar ve ibadet alışkanlığı</h2>
+    <p>Farz ve kaza namazlarının yanında teheccüd, duha (kuşluk), işrak, evvabin, teravih, hacet namazı, istihare namazı, tesbih namazı, tevbe namazı ve tahiyyetü'l-mescid gibi 20'den fazla nafile namazı takip edebilirsiniz. Uygulamadaki katalog her nafile namazın ne zaman ve nasıl kılındığını kısaca anlatır. Günlük ibadetlerinizi takvimde görmek, düzenli bir ibadet alışkanlığı oluşturmayı kolaylaştırır.</p>
+  </section>
+
+  <section id="sss">
+    <h2>Sıkça sorulan sorular</h2>
+    <details><summary>Günde kaç kaza namazı kılmalıyım?</summary><p>Belirli bir sayı yoktur; sürdürebileceğiniz bir hedef seçmek önemlidir. Örneğin her vakit namazıyla birlikte o vaktin bir kazasını kılmak günde 5 kaza demektir ve bir yıllık borç yaklaşık bir yılda biter. Uygulama, seçtiğiniz günlük hedefe göre borcunuzun ne zaman biteceğini gösterir.</p></details>
+    <details><summary>Sünnet namazların yerine kaza kılınabilir mi?</summary><p>Bu konuda farklı görüşler vardır. Bazı âlimler kaza borcu olanların sünnetler yerine kaza kılmasının daha uygun olduğunu söyler; yaygın görüş ise sabah, öğle ve akşam namazlarının sünnetlerinin terk edilmemesidir. Kendi durumunuz için bir din görevlisine danışın.</p></details>
+    <details><summary>Namaz Defterim ücretli mi?</summary><p>Hayır. Google Play'den ücretsiz indirilir ve temel özellikleri ücretsizdir.</p></details>
+    <details><summary>Verilerim nerede saklanıyor?</summary><p>Namaz ve kaza kayıtlarınız telefonunuzda saklanır. Uygulamayı kullanmak için hesap açmanız gerekmez.</p></details>
+    <details><summary>iPhone sürümü var mı?</summary><p>Şu an yalnızca Android (Google Play) sürümü vardır.</p></details>
+  </section>
+
+  <section>
+    <h2>Diğer uygulamamız</h2>
+    <a class="other" href="/dinamik-zikir/">
+      <img src="/assets/img/dinamik-zikir.png" alt="Dinamik Zikir simgesi" width="64" height="64">
+      <div><b>Dinamik Zikir: zikir sayacı ve dijital tesbih</b><br><span>Zikir hedefi koyun, günlük payınızı uygulama hesaplasın. Esma-ül Hüsna, dualar ve namaz tesbihatı.</span></div>
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Doğanbey Apps · Doganbey Software</div>
+    <div><a href="/">Ana sayfa</a> · <a href="mailto:info@doganbeyapps.com">info@doganbeyapps.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

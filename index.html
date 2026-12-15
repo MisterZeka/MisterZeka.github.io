@@ -3,13 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doğanbey Apps · Sade ve huzurlu mobil uygulamalar</title>
-<meta name="description" content="Doğanbey Apps: Namaz Defterim, Dinamik Zikir ve TxtFold. Hesap istemeyen, verilerinizi telefonunuzda tutan sade Android uygulamaları.">
+<title>Doğanbey Apps · Namaz, Kaza Namazı ve Zikir Uygulamaları</title>
+<meta name="description" content="Kaza namazı takibi için Namaz Defterim, hedefli zikir sayacı Dinamik Zikir ve TxtFold. Namaz, oruç, zikir ve dua alışkanlığınız için hesap istemeyen, ücretsiz Android uygulamaları.">
+<link rel="canonical" href="https://doganbeyapps.com/">
 <meta name="theme-color" content="#0b1a3a">
-<meta property="og:title" content="Doğanbey Apps">
-<meta property="og:description" content="Namaz Defterim, Dinamik Zikir ve TxtFold: günlük hayatı kolaylaştıran sade uygulamalar.">
+<meta property="og:site_name" content="Doğanbey Apps">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Doğanbey Apps · Namaz, Kaza Namazı ve Zikir Uygulamaları">
+<meta property="og:description" content="Namaz Defterim, Dinamik Zikir ve TxtFold: ibadetlerinizi ve günlük hayatınızı kolaylaştıran sade uygulamalar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doganbeyapps.com/">
+<meta property="og:image" content="https://doganbeyapps.com/assets/img/og-genel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://doganbeyapps.com/#org",
+      "name": "Doğanbey Apps",
+      "alternateName": "Doganbey Software",
+      "url": "https://doganbeyapps.com/",
+      "logo": "https://doganbeyapps.com/assets/img/namaz-defterim.png",
+      "email": "info@doganbeyapps.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://doganbeyapps.com/#site",
+      "name": "Doğanbey Apps",
+      "url": "https://doganbeyapps.com/",
+      "inLanguage": "tr",
+      "publisher": { "@id": "https://doganbeyapps.com/#org" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Doğanbey Apps uygulamaları",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "url": "https://doganbeyapps.com/namaz-defterim/", "name": "Namaz Defterim: Kaza namazı takibi" },
+        { "@type": "ListItem", "position": 2, "url": "https://doganbeyapps.com/dinamik-zikir/", "name": "Dinamik Zikir: Zikir sayacı ve dijital tesbih" }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 16h12a16 16 0 0 1 0 32H20z' fill='none' stroke='white' stroke-width='6'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -120,6 +159,8 @@
   .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; margin-left: 6px; vertical-align: middle; }
   .badge.live { background: #34d39922; color: var(--green); border: 1px solid #34d39955; }
   .badge.soon { background: #f5c86b22; color: var(--gold); border: 1px solid #f5c86b55; }
+  .app-desc .more { color: var(--blue-2); font-weight: 600; white-space: nowrap; }
+  .app-top h3 a:hover { color: var(--blue-2); }
   .app-desc { color: #cdd5ea; font-size: 1.05rem; margin: 0 0 22px; }
   .features { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
   .features li { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; color: #dbe2f3; }
@@ -197,9 +238,10 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#"><span class="logo">D</span>Doğanbey Apps</a>
+    <a class="brand" href="/"><span class="logo">D</span>Doğanbey Apps</a>
     <ul>
-      <li><a href="#uygulamalar">Uygulamalar</a></li>
+      <li><a href="/namaz-defterim/">Namaz Defterim</a></li>
+      <li><a href="/dinamik-zikir/">Dinamik Zikir</a></li>
       <li><a href="#ilkeler">İlkelerimiz</a></li>
       <li><a href="#iletisim">İletişim</a></li>
     </ul>
@@ -213,7 +255,7 @@
     <div>
       <span class="eyebrow">🌙 Sade · Huzurlu · Gizliliğe saygılı</span>
       <h1>Günlük hayatınızı <em>kolaylaştıran</em> uygulamalar</h1>
-      <p class="lead">Namazınızı takip edin, zikirlerinize hedef koyun, notlarınızı düzenleyin. Hesap açmadan, verileriniz kendi telefonunuzda kalarak.</p>
+      <p class="lead">Namazınızı ve kaza namazı borcunuzu takip edin, zikirlerinize hedef koyun, notlarınızı düzenleyin. Hesap açmadan, verileriniz kendi telefonunuzda kalarak.</p>
       <div class="actions">
         <a class="btn primary" href="#uygulamalar">Uygulamaları keşfet →</a>
         <a class="btn ghost" href="#iletisim">İletişime geç</a>
@@ -254,11 +296,11 @@
         <div class="app-top">
           <img class="app-icon" src="assets/img/namaz-defterim.png" alt="Namaz Defterim simgesi">
           <div>
-            <h3>Namaz Defterim <span class="badge live">Google Play'de</span></h3>
+            <h3><a href="/namaz-defterim/">Namaz Defterim</a> <span class="badge live">Google Play'de</span></h3>
             <div class="sub">5 vakit, kaza ve nafile namaz takibi</div>
           </div>
         </div>
-        <p class="app-desc">Günlük namazlarınızı ve kaza borcunuzu düzenli takip etmeniz için hazırlanmış sade bir namaz defteri. Kıldıkça borcunuzun azaldığını görün.</p>
+        <p class="app-desc">Günlük namazlarınızı, kaza namazı borcunuzu ve Ramazan'dan kalan kaza oruçlarınızı düzenli takip etmeniz için hazırlanmış sade bir namaz defteri. Kıldıkça borcunuzun azaldığını görün. <a class="more" href="/namaz-defterim/">Kaza namazı nasıl hesaplanır? →</a></p>
         <ul class="features">
           <li><span class="ic">🕌</span>Tek dokunuşla 5 vakit takibi</li>
           <li><span class="ic">📿</span>Kaza borcu hesaplama sihirbazı</li>
@@ -287,11 +329,11 @@
         <div class="app-top">
           <img class="app-icon" src="assets/img/dinamik-zikir.png" alt="Dinamik Zikir simgesi">
           <div>
-            <h3>Dinamik Zikir <span class="badge live">Google Play'de</span></h3>
+            <h3><a href="/dinamik-zikir/">Dinamik Zikir</a> <span class="badge live">Google Play'de</span></h3>
             <div class="sub">Akıllı hedefli zikir sayacı</div>
           </div>
         </div>
-        <p class="app-desc">Haftalık, aylık ya da yıllık bir hedef koyun; uygulama günlük payınızı sizin için hesaplasın. Zikir ve dua alışkanlığınızı huzurla sürdürün.</p>
+        <p class="app-desc">Haftalık, aylık ya da yıllık bir hedef koyun; uygulama günlük payınızı sizin için hesaplasın. Dijital tesbihinizle zikir ve dua alışkanlığınızı huzurla sürdürün. <a class="more" href="/dinamik-zikir/">Dinamik Zikir hakkında daha fazlası →</a></p>
         <ul class="features">
           <li><span class="ic">🎯</span>Kendini ayarlayan dinamik hedefler</li>
           <li><span class="ic">⚡</span>Hemen Çek: hedefsiz hızlı sayaç</li>
@@ -373,7 +415,8 @@
   <div class="wrap">
     <div>© <span id="yil">2026</span> Doğanbey Apps · Doganbey Software</div>
     <nav>
-      <a href="#uygulamalar">Uygulamalar</a>
+      <a href="/namaz-defterim/">Namaz Defterim</a>
+      <a href="/dinamik-zikir/">Dinamik Zikir</a>
       <a href="mailto:info@doganbeyapps.com">İletişim</a>
     </nav>
   </div>
