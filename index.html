@@ -3,43 +3,388 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doğanbey Apps</title>
-<meta name="description" content="Doğanbey Apps: Namaz Defteri, Zikir Sayacı ve TxtFold uygulamaları.">
+<title>Doğanbey Apps · Sade ve huzurlu mobil uygulamalar</title>
+<meta name="description" content="Doğanbey Apps: Namaz Defterim, Dinamik Zikir ve TxtFold. Hesap istemeyen, verilerinizi telefonunuzda tutan sade Android uygulamaları.">
+<meta name="theme-color" content="#0b1a3a">
+<meta property="og:title" content="Doğanbey Apps">
+<meta property="og:description" content="Namaz Defterim, Dinamik Zikir ve TxtFold: günlük hayatı kolaylaştıran sade uygulamalar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doganbeyapps.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 16h12a16 16 0 0 1 0 32H20z' fill='none' stroke='white' stroke-width='6'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light dark; --fg:#1d1d1f; --muted:#6e6e73; --bg:#fafafa; --card:#fff; --line:#e5e5ea; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#f5f5f7; --muted:#a1a1a6; --bg:#111; --card:#1c1c1e; --line:#2c2c2e; } }
+  :root {
+    --bg: #070f24;
+    --bg-2: #0b1a3a;
+    --card: rgba(255,255,255,.04);
+    --card-line: rgba(255,255,255,.09);
+    --fg: #eef2ff;
+    --muted: #a5b0cc;
+    --blue: #3b82f6;
+    --blue-2: #60a5fa;
+    --gold: #f5c86b;
+    --green: #34d399;
+    --radius: 22px;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
-  main { max-width: 760px; margin: 0 auto; padding: 64px 20px; }
-  h1 { font-size: 2.2rem; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 40px; }
-  .apps { display: grid; gap: 16px; }
-  .app { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-  .app h2 { margin: 0 0 4px; font-size: 1.2rem; }
-  .app p { margin: 0; color: var(--muted); }
-  footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
-  a { color: inherit; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--fg); background: var(--bg);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* Arka plan ışıkları */
+  .glow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .glow span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .glow .a { width: 520px; height: 520px; background: #1d4ed8; top: -160px; left: -120px; }
+  .glow .b { width: 420px; height: 420px; background: #7c3aed; top: 80px; right: -140px; opacity: .35; }
+  .glow .c { width: 360px; height: 360px; background: #0ea5e9; bottom: -120px; left: 40%; opacity: .3; }
+  .stars { position: absolute; inset: 0; background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 12%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 86% 48%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 70%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 35%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 80%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 94% 86%, #fff6 50%, transparent 51%); }
+
+  /* Üst menü */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: rgba(7,15,36,.72); border-bottom: 1px solid var(--card-line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 1.15rem; }
+  .brand .logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--blue), #1e3a8a); box-shadow: 0 6px 18px #2563eb55; font-size: .95rem; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: .95rem; color: var(--muted); }
+  .nav ul a:hover { color: var(--fg); }
+  .nav .cta { padding: 9px 16px; border-radius: 999px; background: #ffffff14; border: 1px solid var(--card-line); color: var(--fg); font-size: .9rem; font-weight: 600; }
+  .nav .cta:hover { background: #ffffff22; }
+
+  /* Hero */
+  .hero { position: relative; padding: 96px 0 120px; overflow: hidden;
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: #ffffff0f; border: 1px solid var(--card-line); color: var(--gold); font-size: .85rem; font-weight: 600; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -.035em; margin: 22px 0 18px; font-weight: 800; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--blue-2), #a78bfa 60%, var(--gold));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin: 0 0 32px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 700; font-size: .98rem; transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 10px 30px #2563eb66; }
+  .btn.ghost { background: #ffffff0d; border: 1px solid var(--card-line); }
+  .hero-stats { display: flex; gap: 28px; margin-top: 40px; color: var(--muted); font-size: .9rem; }
+  .hero-stats b { display: block; color: var(--fg); font-size: 1.35rem; }
+
+  /* Telefon çerçeveleri */
+  .phones { position: relative; height: 560px; }
+  .phone { position: absolute; width: 240px; aspect-ratio: 9 / 19; border-radius: 38px; padding: 9px;
+    background: linear-gradient(145deg, #2a3557, #0d1430); box-shadow: 0 40px 80px #0009, inset 0 0 0 1px #ffffff22; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #0f1b3d; position: relative; }
+  .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone .notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 72px; height: 20px; background: #0d1430; border-radius: 0 0 14px 14px; z-index: 2; }
+  .phone.p1 { left: 8%; top: 40px; transform: rotate(-8deg); animation: float1 7s ease-in-out infinite; }
+  .phone.p2 { left: 34%; top: 0; z-index: 2; width: 256px; animation: float2 6s ease-in-out infinite; }
+  .phone.p3 { left: 62%; top: 60px; transform: rotate(8deg); animation: float3 8s ease-in-out infinite; }
+  @keyframes float1 { 50% { transform: rotate(-8deg) translateY(-12px); } }
+  @keyframes float2 { 50% { transform: translateY(-16px); } }
+  @keyframes float3 { 50% { transform: rotate(8deg) translateY(-10px); } }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(160deg, #1e40af, #0b1a3a); }
+  .phone .screen .fallback img { width: 46%; height: auto; object-fit: contain; border-radius: 22%; box-shadow: 0 10px 30px #0007; }
+
+  /* Bölümler */
+  section { position: relative; }
+  .section { padding: 110px 0; }
+  .section-head { text-align: center; max-width: 680px; margin: 0 auto 64px; }
+  .section-head .kicker { color: var(--blue-2); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+  .section-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.03em; line-height: 1.15; margin: 12px 0 14px; }
+  .section-head p { color: var(--muted); margin: 0; font-size: 1.08rem; }
+
+  /* Uygulama kartları */
+  .app { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center;
+    padding: 48px; border-radius: 32px; background: var(--card); border: 1px solid var(--card-line); margin-bottom: 40px; overflow: hidden; position: relative; }
+  .app::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; filter: blur(100px); opacity: .28; top: -160px; right: -120px; background: var(--accent, #3b82f6); pointer-events: none; }
+  .app.reverse .app-info { order: 2; }
+  .app-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .app-icon { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 12px 30px #0008, 0 0 0 1px #ffffff1a; }
+  .app-top h3 { margin: 0; font-size: 1.9rem; letter-spacing: -.02em; line-height: 1.1; }
+  .app-top .sub { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+  .badge.live { background: #34d39922; color: var(--green); border: 1px solid #34d39955; }
+  .badge.soon { background: #f5c86b22; color: var(--gold); border: 1px solid #f5c86b55; }
+  .app-desc { color: #cdd5ea; font-size: 1.05rem; margin: 0 0 22px; }
+  .features { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+  .features li { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; color: #dbe2f3; }
+  .features .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: #ffffff0f; border: 1px solid var(--card-line); font-size: .95rem; }
+  .store { display: inline-flex; align-items: center; gap: 12px; padding: 11px 20px 11px 16px; border-radius: 14px; background: #000; border: 1px solid #ffffff33; transition: transform .15s, border-color .15s; }
+  .store:hover { transform: translateY(-2px); border-color: #ffffff66; }
+  .store svg { width: 26px; height: 26px; }
+  .store small { display: block; font-size: .68rem; color: #ccc; letter-spacing: .04em; line-height: 1.1; }
+  .store strong { display: block; font-size: 1.08rem; line-height: 1.15; }
+  .store.disabled { opacity: .7; pointer-events: none; }
+
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #ffffff33 transparent; }
+  .shots img { flex: none; width: 200px; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 20px; scroll-snap-align: start;
+    box-shadow: 0 18px 40px #0008; border: 1px solid #ffffff1f; background: #0f1b3d; }
+  .banner { border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px #0009; border: 1px solid #ffffff1f; }
+  .banner img { width: 100%; }
+
+  /* İlkeler */
+  .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .value { padding: 28px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--card-line); transition: transform .2s, border-color .2s; }
+  .value:hover { transform: translateY(-4px); border-color: #ffffff26; }
+  .value .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 18px;
+    background: linear-gradient(135deg, #3b82f633, #7c3aed33); border: 1px solid #ffffff1a; }
+  .value h4 { margin: 0 0 8px; font-size: 1.1rem; }
+  .value p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* İletişim */
+  .contact { text-align: center; padding: 72px 32px; border-radius: 36px; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 20% 0%, #3b82f655, transparent 55%), radial-gradient(circle at 90% 100%, #7c3aed44, transparent 55%), #0d1a3d;
+    border: 1px solid var(--card-line); }
+  .contact h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.03em; margin: 0 0 12px; }
+  .contact p { color: var(--muted); margin: 0 auto 30px; max-width: 520px; font-size: 1.08rem; }
+  .mail { display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 16px; font-weight: 700; font-size: 1.1rem;
+    background: #fff; color: #0b1a3a; box-shadow: 0 14px 40px #0007; transition: transform .15s; }
+  .mail:hover { transform: translateY(-2px); }
+
+  footer { padding: 48px 0 56px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--card-line); padding-top: 32px; }
+  footer nav { display: flex; gap: 22px; }
+  footer a:hover { color: var(--fg); }
+
+  /* Görünür olunca belirme */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .phone { animation: none !important; }
+  }
+
+  @media (max-width: 960px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .hero .actions, .hero-stats { justify-content: center; }
+    .phones { height: 470px; max-width: 520px; margin: 0 auto; width: 100%; }
+    .phone { width: 190px; } .phone.p2 { width: 206px; left: 30%; }
+    .phone.p1 { left: 2%; } .phone.p3 { left: 60%; }
+    .app { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; }
+    .app.reverse .app-info { order: 0; }
+    .values { grid-template-columns: 1fr 1fr; }
+    .nav ul { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 64px 0 80px; }
+    .phones { height: 380px; }
+    .phone { width: 150px; border-radius: 28px; padding: 7px; } .phone .screen { border-radius: 22px; }
+    .phone.p2 { width: 166px; left: 28%; } .phone.p3 { left: 58%; }
+    .features { grid-template-columns: 1fr; }
+    .values { grid-template-columns: 1fr; }
+    .shots img { width: 160px; }
+    .section { padding: 80px 0; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Doğanbey Apps</h1>
-  <p class="lead">Günlük hayatı kolaylaştıran sade mobil uygulamalar.</p>
-  <section class="apps">
-    <article class="app">
-      <h2>Namaz Defteri</h2>
-      <p>Günlük 5 vakit, kaza ve nafile namaz takibi.</p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo">D</span>Doğanbey Apps</a>
+    <ul>
+      <li><a href="#uygulamalar">Uygulamalar</a></li>
+      <li><a href="#ilkeler">İlkelerimiz</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+    <a class="cta" href="mailto:info@doganbeyapps.com">Bize yazın</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="glow"><div class="stars"></div><span class="a"></span><span class="b"></span><span class="c"></span></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">🌙 Sade · Huzurlu · Gizliliğe saygılı</span>
+      <h1>Günlük hayatınızı <em>kolaylaştıran</em> uygulamalar</h1>
+      <p class="lead">Namazınızı takip edin, zikirlerinize hedef koyun, notlarınızı düzenleyin. Hesap açmadan, verileriniz kendi telefonunuzda kalarak.</p>
+      <div class="actions">
+        <a class="btn primary" href="#uygulamalar">Uygulamaları keşfet →</a>
+        <a class="btn ghost" href="#iletisim">İletişime geç</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>3</b>uygulama</div>
+        <div><b>0</b>zorunlu hesap</div>
+        <div><b>%100</b>cihazınızda veri</div>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><div class="notch"></div><div class="screen">
+        <div class="fallback"><img src="assets/img/dinamik-zikir.png" alt=""></div>
+        <img src="https://play-lh.googleusercontent.com/YWbUFGZ0ut77tSfYXA7ueF9DWgbZyJyzYLRhKZsGsuTNbJVe6CkMQth4l1x2_MYGbYUr-wTbdh4k7bljM3-LVDA=w540" alt="" loading="eager" style="position:relative" onerror="this.remove()">
+      </div></div>
+      <div class="phone p2"><div class="notch"></div><div class="screen">
+        <div class="fallback"><img src="assets/img/namaz-defterim.png" alt=""></div>
+        <img src="https://play-lh.googleusercontent.com/tl1P2isJYdpTUzpeNfEbHuCXpRlzARQiFsQFVcnEZbJo-NNnyi_jvvRBEA8CrE-Zci7AO7Qw-G5WeSRhpGl8=w540" alt="" loading="eager" style="position:relative" onerror="this.remove()">
+      </div></div>
+      <div class="phone p3"><div class="notch"></div><div class="screen">
+        <div class="fallback"><img src="assets/img/txtfold.png" alt=""></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="uygulamalar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Uygulamalarımız</div>
+      <h2>Her biri tek bir işi, en iyi şekilde yapar</h2>
+      <p>Karmaşık menüler yok, gereksiz izin yok. Açın ve kullanın.</p>
+    </div>
+
+    <!-- Namaz Defterim -->
+    <article class="app reveal" style="--accent:#2563eb">
+      <div class="app-info">
+        <div class="app-top">
+          <img class="app-icon" src="assets/img/namaz-defterim.png" alt="Namaz Defterim simgesi">
+          <div>
+            <h3>Namaz Defterim <span class="badge live">Google Play'de</span></h3>
+            <div class="sub">5 vakit, kaza ve nafile namaz takibi</div>
+          </div>
+        </div>
+        <p class="app-desc">Günlük namazlarınızı ve kaza borcunuzu düzenli takip etmeniz için hazırlanmış sade bir namaz defteri. Kıldıkça borcunuzun azaldığını görün.</p>
+        <ul class="features">
+          <li><span class="ic">🕌</span>Tek dokunuşla 5 vakit takibi</li>
+          <li><span class="ic">📿</span>Kaza borcu hesaplama sihirbazı</li>
+          <li><span class="ic">🌙</span>Vitr ve kaza orucu takibi</li>
+          <li><span class="ic">✨</span>Teheccüd, Duha ve nafile kataloğu</li>
+          <li><span class="ic">📊</span>Takvim ve istatistikler</li>
+          <li><span class="ic">🎨</span>12 renk teması, gece modu</li>
+        </ul>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.osmandoganbey.namazdefteri" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285f4" d="M13.8 12 3.6 22.2c.3.2.8.2 1.2 0l12.4-6.8z"/><path fill="#ea4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0l12.4 6.8-3.4 3.4z"/></svg>
+          <span><small>HEMEN İNDİRİN</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <div class="shots" aria-label="Namaz Defterim ekran görüntüleri">
+        <img loading="lazy" alt="Namaz Defterim ekran görüntüsü 1" src="https://play-lh.googleusercontent.com/tl1P2isJYdpTUzpeNfEbHuCXpRlzARQiFsQFVcnEZbJo-NNnyi_jvvRBEA8CrE-Zci7AO7Qw-G5WeSRhpGl8=w420">
+        <img loading="lazy" alt="Namaz Defterim ekran görüntüsü 2" src="https://play-lh.googleusercontent.com/0zQ8gnwmfgQoUSjz2ejVSew0_lJpjaFqj54GmS4Fa_MRmbd_ZaA6qIoVt-AV7brplrrqZ_t4XnVh726ECdawWg=w420">
+        <img loading="lazy" alt="Namaz Defterim ekran görüntüsü 3" src="https://play-lh.googleusercontent.com/-YTJAbnd0po1d7at1pJcvzTpXbPTukR1gsJPwu5naUknbvf85On9W7CwJjTSjr8gGoS3Ilhe0R6dPFcH6Z9wovs=w420">
+        <img loading="lazy" alt="Namaz Defterim ekran görüntüsü 4" src="https://play-lh.googleusercontent.com/hXSy2hKeWNUO9fm3LpEep91k44tnP_Xjn7gp6Hy4o8-LOud_UWCTQ8PsIH7dWP2eYKPEGAbCm6nS4IcYf41QGA=w420">
+        <img loading="lazy" alt="Namaz Defterim ekran görüntüsü 5" src="https://play-lh.googleusercontent.com/BTrt8BheM26EJQ5TnAhmjvKh9Fo9oLcDHVekqcqc6oCiMhwAG8quJFfB0KScceh6EwBhBIMUK98Rco4oociOKw=w420">
+      </div>
     </article>
-    <article class="app">
-      <h2>Zikir Sayacı</h2>
-      <p>Dinamik günlük hedeflerle zikir ve dualarınızda istikrarı korumanıza yardımcı olur.</p>
+
+    <!-- Dinamik Zikir -->
+    <article class="app reverse reveal" style="--accent:#7c3aed">
+      <div class="app-info">
+        <div class="app-top">
+          <img class="app-icon" src="assets/img/dinamik-zikir.png" alt="Dinamik Zikir simgesi">
+          <div>
+            <h3>Dinamik Zikir <span class="badge live">Google Play'de</span></h3>
+            <div class="sub">Akıllı hedefli zikir sayacı</div>
+          </div>
+        </div>
+        <p class="app-desc">Haftalık, aylık ya da yıllık bir hedef koyun; uygulama günlük payınızı sizin için hesaplasın. Zikir ve dua alışkanlığınızı huzurla sürdürün.</p>
+        <ul class="features">
+          <li><span class="ic">🎯</span>Kendini ayarlayan dinamik hedefler</li>
+          <li><span class="ic">⚡</span>Hemen Çek: hedefsiz hızlı sayaç</li>
+          <li><span class="ic">📚</span>Esma-ül Hüsna, dualar, sureler</li>
+          <li><span class="ic">✍️</span>Arapça metin ve anlamıyla kendi zikriniz</li>
+          <li><span class="ic">📊</span>Takvim, grafikler, kişisel rekorlar</li>
+          <li><span class="ic">📿</span>Namaz tesbihatı sayacı</li>
+        </ul>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.osmandoganbey.dinamikzikir" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285f4" d="M13.8 12 3.6 22.2c.3.2.8.2 1.2 0l12.4-6.8z"/><path fill="#ea4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0l12.4 6.8-3.4 3.4z"/></svg>
+          <span><small>HEMEN İNDİRİN</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <div class="shots" aria-label="Dinamik Zikir ekran görüntüleri">
+        <img loading="lazy" alt="Dinamik Zikir ekran görüntüsü 1" src="https://play-lh.googleusercontent.com/YWbUFGZ0ut77tSfYXA7ueF9DWgbZyJyzYLRhKZsGsuTNbJVe6CkMQth4l1x2_MYGbYUr-wTbdh4k7bljM3-LVDA=w420">
+        <img loading="lazy" alt="Dinamik Zikir ekran görüntüsü 2" src="https://play-lh.googleusercontent.com/U0SaASwsN1ESGe8NcfN0CowUX6UkoI4z1GFGAc8MWF7RbV-mu7YX-q83Fzsb6HkevE-UigK2G6u20nYFEeafMg=w420">
+        <img loading="lazy" alt="Dinamik Zikir ekran görüntüsü 3" src="https://play-lh.googleusercontent.com/upymm_yhMf1pSN_SXqLvJ1V723xHzgsy04RvJIqchPs_kUEQbvo0qnyS-5udODdDlKxbrZXUsdWX8tU1ke4P5g=w420">
+        <img loading="lazy" alt="Dinamik Zikir ekran görüntüsü 4" src="https://play-lh.googleusercontent.com/VLk5qVmvkW7F_WcJCybSNpDKxyuhDbQHw1PI0OXxMTyOzUActmNe5CiAe0eBgXdV9rJBh2FJu83TAvHPYrUT=w420">
+        <img loading="lazy" alt="Dinamik Zikir ekran görüntüsü 5" src="https://play-lh.googleusercontent.com/bf1n23QNz-0t-FsoSFJqpt_rZN3MnhW1NQtUPdJu4SFmYu0BVqZ4TnFb0K5bRb6x8nmwx0fHBf02SBNUD2wdyw=w420">
+        <img loading="lazy" alt="Dinamik Zikir ekran görüntüsü 6" src="https://play-lh.googleusercontent.com/81zduCADMp0Q8LaEtTASxJN9wrHpcgY22_XbX2QeEqnl3AEki9lgbpTFakyRCwJCvxy6pffN-EInp9xTrmb8DA=w420">
+      </div>
     </article>
-    <article class="app">
-      <h2>TxtFold</h2>
-      <p>Klasörlerinizdeki .txt dosyalarını listeleyin, açın, düzenleyin ve güvenle kaydedin.</p>
+
+    <!-- TxtFold -->
+    <article class="app reveal" style="--accent:#0ea5e9">
+      <div class="app-info">
+        <div class="app-top">
+          <img class="app-icon" src="assets/img/txtfold.png" alt="TxtFold simgesi">
+          <div>
+            <h3>TxtFold <span class="badge soon">Yakında</span></h3>
+            <div class="sub">Gerçek .txt dosyalarınız için düzenleyici</div>
+          </div>
+        </div>
+        <p class="app-desc">Bir not uygulaması değil, bir TXT uygulaması. Notlarınız uygulamaya kilitlenmez; seçtiğiniz klasörde gerçek .txt dosyaları olarak durur.</p>
+        <ul class="features">
+          <li><span class="ic">📁</span>İç içe klasörler, iki görünüm</li>
+          <li><span class="ic">🏷️</span>Renkli etiketler, metin temiz kalır</li>
+          <li><span class="ic">🔎</span>Anında arama: "cop" yazınca "çöp" de</li>
+          <li><span class="ic">💾</span>Otomatik kaydetme</li>
+          <li><span class="ic">🗑️</span>Geri alınabilir çöp kutusu</li>
+          <li><span class="ic">🔒</span>İnternet izni yok, veri toplamaz</li>
+        </ul>
+        <span class="store disabled">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285f4" d="M13.8 12 3.6 22.2c.3.2.8.2 1.2 0l12.4-6.8z"/><path fill="#ea4335" d="M3.6 1.8c.4-.2.9-.2 1.2 0l12.4 6.8-3.4 3.4z"/></svg>
+          <span><small>ÇOK YAKINDA</small><strong>Google Play</strong></span>
+        </span>
+      </div>
+      <div class="banner"><img loading="lazy" src="assets/img/txtfold-banner.jpg" alt="TxtFold: Gerçek .txt dosyaların, klasörlü, etiketli, hızlı."></div>
     </article>
-  </section>
-  <footer>İletişim: <a href="mailto:info@doganbeyapps.com">info@doganbeyapps.com</a></footer>
-</main>
+  </div>
+</section>
+
+<section class="section" id="ilkeler" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">İlkelerimiz</div>
+      <h2>Uygulamalarımızı nasıl yapıyoruz</h2>
+    </div>
+    <div class="values">
+      <div class="value reveal"><div class="ic">🔒</div><h4>Verileriniz sizde</h4><p>Kayıtlarınız telefonunuzda saklanır. Hesap açmanız gerekmez.</p></div>
+      <div class="value reveal"><div class="ic">🍃</div><h4>Sade tasarım</h4><p>Kalabalık ekranlar yerine tek bakışta anlaşılan arayüzler.</p></div>
+      <div class="value reveal"><div class="ic">💚</div><h4>Ücretsiz kullanım</h4><p>Temel özellikler için ödeme gerekmez.</p></div>
+      <div class="value reveal"><div class="ic">🌍</div><h4>Türkçe ve İngilizce</h4><p>Türkçe öncelikli, İngilizce dil desteğiyle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="iletisim" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>Bir öneriniz mi var?</h2>
+      <p>Hata bildirimi, özellik isteği ya da sadece bir merhaba. Her mesajı okuyoruz.</p>
+      <a class="mail" href="mailto:info@doganbeyapps.com">✉ info@doganbeyapps.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yil">2026</span> Doğanbey Apps · Doganbey Software</div>
+    <nav>
+      <a href="#uygulamalar">Uygulamalar</a>
+      <a href="mailto:info@doganbeyapps.com">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yil').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
