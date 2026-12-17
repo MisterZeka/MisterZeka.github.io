@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Üç Element – Mantık Bulmacası | Doğanbey Apps</title>
+<meta name="description" content="Üç Element: ateş, su ve toprakla oynanan ücretsiz 6×6 mantık bulmacası. Her satır ve sütunda her elementten ikişer tane; = ve × işaretlerine dikkat et.">
+<link rel="canonical" href="https://doganbeyapps.com/uc-element/">
+<meta name="claude:search" content="Üç Element is a 6x6 logic puzzle game played in the browser, similar to Takuzu, Binairo or LinkedIn Tango but with three symbols: fire, water and earth. The player taps cells to place symbols so every row and column holds exactly two of each, while = and × marks between cells say whether neighbours must match or differ. It has easy, medium and hard puzzles, undo, hints, a timer and best times on a warm board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5ecdc,#1a1622);--ink:light-dark(#2a2118,#f2e9da);--mute:light-dark(#6f604c,#b3a690);--panel:light-dark(#fffaf1,#262033);--wood:light-dark(#3a2d24,#0f0c15);--cell:light-dark(#f8f1e4,#2f283d);--given:light-dark(#e6d8bf,#433a55);--fire:#f2552c;--water:#2f7fe0;--earth:#8a5a2b;--acc:#f2552c;--bad:#e0263c;--gap:7px;--bw:min(calc(100vw - 76px),440px);--cs:calc((var(--bw) - 5*var(--gap))/6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{max-width:1000px;margin:0 auto;padding:22px 20px 6px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:700}
+h1 span{color:var(--acc)}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:14px;margin-bottom:6px}.home:hover{color:var(--ink)}
+.sub{color:var(--mute);margin:4px 0 0}
+.lv{display:flex;background:var(--panel);border-radius:999px;padding:4px;gap:2px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.lv button{border:0;background:none;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500}
+.lv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+</style>
+<header><div><a class="home" href="/">← Doğanbey Apps</a><h1>Üç <span>Element</span></h1><p class="sub">Ateş, su ve toprağı ızgaraya yerleştir.</p></div>
+<div class="lv" role="group" aria-label="Zorluk"><button id="l0">Kolay</button><button id="l1">Orta</button><button id="l2">Zor</button></div></header>
+<style>
+main{max-width:1000px;margin:0 auto;padding:12px 20px 40px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start}
+.housing{background:var(--wood);padding:18px;border-radius:26px;box-shadow:0 18px 40px rgba(40,20,0,.25),inset 0 2px 0 rgba(255,255,255,.08)}
+.bar{display:flex;justify-content:space-between;color:#e9dcc6;font-weight:500;margin:0 2px 12px;font-variant-numeric:tabular-nums}
+.board{position:relative;width:var(--bw);height:var(--bw);display:grid;grid-template-columns:repeat(6,var(--cs));grid-template-rows:repeat(6,var(--cs));gap:var(--gap)}
+.c{border:0;border-radius:14%;background:var(--cell);display:grid;place-items:center;padding:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);transition:transform .12s,background .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c:active{transform:scale(.94)}
+.c.g{background:var(--given);cursor:default}
+.c.g:active{transform:none}
+.c svg{width:68%;height:68%}
+.c.pop svg{animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.c.bad{box-shadow:inset 0 0 0 3px var(--bad)}
+.c.hint{box-shadow:inset 0 0 0 3px #f0b429}
+.m{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--wood);color:#f6ead6;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1;pointer-events:none;z-index:2;border:2px solid var(--wood)}
+.m.bad{background:var(--bad)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.tools button{border:0;border-radius:14px;background:#3d3129;color:#f2e6d2;min-height:46px;font-weight:500;padding:6px}
+:root[data-theme=dark] .tools button{background:#2a2337}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tools button{background:#2a2337}}
+.tools #nw{background:var(--acc);color:#fff}
+.win{position:absolute;inset:0;border-radius:14px;background:rgba(20,14,10,.82);color:#fff;display:none;place-items:center;text-align:center;z-index:5;padding:20px}
+.win.on{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.win b{display:block;font-size:34px;line-height:1.1}
+.win p{margin:8px 0 16px;color:#e9dcc6}
+.win button{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:12px 26px;font-weight:600;min-height:44px}
+.busy{position:absolute;inset:0;display:none;place-items:center;color:#e9dcc6;z-index:4}
+.busy.on{display:grid}
+</style>
+<main><section class="housing" aria-label="Oyun tahtası">
+<div class="bar"><span id="tm">⏱ 0:00</span><span id="st"></span></div>
+<div class="board" id="bd"><div class="win" id="win"><div><b>Tebrikler!</b><p id="wt"></p><button id="again">Yeni bulmaca</button></div></div><div class="busy" id="busy">Hazırlanıyor…</div></div>
+<div class="tools"><button id="nw">Yeni</button><button id="un">Geri al</button><button id="hn">İpucu</button><button id="cl">Temizle</button></div>
+</section>
+<style>
+.rules{flex:1 1 280px;max-width:400px}
+.rules h2{font-size:22px;margin:4px 0 12px}
+.rules ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rules li{background:var(--panel);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ic{flex:none;display:flex;gap:2px}
+.ic svg{width:26px;height:26px}
+.tag{flex:none;width:28px;height:28px;border-radius:50%;background:var(--wood);color:#f6ead6;display:grid;place-items:center;font-weight:700}
+.rules p{margin:0}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.best{margin-top:16px;background:var(--panel);border-radius:16px;padding:12px 14px}
+.best h3{margin:0 0 6px;font-size:16px}
+.best div{display:flex;justify-content:space-between;color:var(--mute);font-variant-numeric:tabular-nums}
+</style>
+<aside class="rules"><h2>Nasıl oynanır?</h2><ol>
+<li><span class="ic" id="ic3"></span><p>Boş bir kareye dokun: ateş → su → toprak → boş diye döner. Sağ tık geri döndürür.</p></li>
+<li><span class="tag">2</span><p>Her satırda ve her sütunda her elementten <b>tam ikişer</b> tane olmalı.</p></li>
+<li><span class="tag">=</span><p>İki kare arasındaki <b>=</b> işareti: bu iki kare aynı element.</p></li>
+<li><span class="tag">×</span><p><b>×</b> işareti: bu iki kare farklı element.</p></li>
+</ol>
+<p class="note">Koyu renkli kareler bulmacayla birlikte gelir, değiştirilemez. Her bulmacanın tek bir çözümü vardır; tahmin etmeden, mantıkla çözülebilir.</p>
+<div class="best"><h3>En iyi süreler</h3><div><span>Kolay</span><span id="b0">–</span></div><div><span>Orta</span><span id="b1">–</span></div><div><span>Zor</span><span id="b2">–</span></div></div>
+</aside></main>
+<script>
+{
+const ICON={1:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 10 11 10 21a10 10 0 0 1-20 0c0-5 3-8 5-11 0 4 2 6 4 6-2-6 0-12 1-16z" fill="#f2552c"/><path d="M20 19c1 4 5 6 5 10a5 5 0 0 1-10 0c0-3 2-4 3-6 0 2 1 3 2 3-1-3-1-5 0-7z" fill="#ffc93c"/></svg>',
+2:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C15 12 8 19 8 26a12 12 0 0 0 24 0c0-7-7-14-12-23z" fill="#2f7fe0"/><path d="M14 26a6 6 0 0 0 5 6" stroke="#bfe0ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+3:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 33 15 13l6 8 5-6 11 18z" fill="#8a5a2b"/><path d="M15 13l-4 7 4-2 3 3zM26 15l-3 4 3-1 3 3z" fill="#c9965c"/><path d="M20 14c0-4 2-7 5-8-1 3-2 5-5 8zM20 14c-1-3-3-4-5-4 1 2 2 4 5 4z" fill="#5b9e3c"/></svg>'};
+const NAME={1:'ateş',2:'su',3:'toprak'};
+const N=6;
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function genFull(){const g=Array.from({length:N},()=>Array(N).fill(0));const rc=Array.from({length:N},()=>[0,0,0,0]),cc=Array.from({length:N},()=>[0,0,0,0]);
+function f(i){if(i===N*N)return true;const r=i/N|0,c=i%N;for(const v of shuf([1,2,3])){if(rc[r][v]<2&&cc[c][v]<2){g[r][c]=v;rc[r][v]++;cc[c][v]++;if(f(i+1))return true;rc[r][v]--;cc[c][v]--;g[r][c]=0}}return false}
+f(0);return g}
+// marks: H[r][c] between (r,c)-(r,c+1); V[r][c] between (r,c)-(r+1,c); 0 none 1 eq 2 x
+function count(giv,H,V,limit){const g=giv.map(r=>r.slice());const rc=Array.from({length:N},()=>[0,0,0,0]),cc=Array.from({length:N},()=>[0,0,0,0]);
+for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(g[r][c]){rc[r][g[r][c]]++;cc[c][g[r][c]]++}
+for(let r=0;r<N;r++)for(let v=1;v<4;v++)if(rc[r][v]>2||cc[r][v]>2)return 0;
+const ok=(m,a,b)=>!m||!a||!b||(m===1?a===b:a!==b);
+let n=0;
+function f(i){if(i===N*N){n++;return n>=limit}const r=i/N|0,c=i%N;const fixed=giv[r][c];
+for(const v of fixed?[fixed]:[1,2,3]){if(!fixed&&(rc[r][v]>=2||cc[c][v]>=2))continue;
+if(c>0&&!ok(H[r][c-1],g[r][c-1],v))continue;if(r>0&&!ok(V[r-1][c],g[r-1][c],v))continue;
+if(c<N-1&&giv[r][c+1]&&!ok(H[r][c],v,giv[r][c+1]))continue;if(r<N-1&&giv[r+1][c]&&!ok(V[r][c],v,giv[r+1][c]))continue;
+if(!fixed){g[r][c]=v;rc[r][v]++;cc[c][v]++}
+const stop=f(i+1);
+if(!fixed){g[r][c]=0;rc[r][v]--;cc[c][v]--}
+if(stop)return true}return false}
+f(0);return n}
+function make(level){const sol=genFull();const giv=sol.map(r=>r.slice());
+const H=Array.from({length:N},()=>Array(N-1).fill(0)),V=Array.from({length:N-1},()=>Array(N).fill(0));
+const edges=[];for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)edges.push(['h',r,c]);for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)edges.push(['v',r,c]);
+const mk=shuf(edges).slice(0,[12,14,16][level]);
+for(const [t,r,c] of mk){if(t==='h')H[r][c]=sol[r][c]===sol[r][c+1]?1:2;else V[r][c]=sol[r][c]===sol[r+1][c]?1:2}
+const cells=shuf([...Array(N*N).keys()]);const removed=[];
+for(const k of cells){const r=k/N|0,c=k%N,v=giv[r][c];giv[r][c]=0;if(count(giv,H,V,2)!==1)giv[r][c]=v;else removed.push(k)}
+for(const [t,r,c] of shuf(mk.slice())){const A=t==='h'?H:V,v=A[r][c];A[r][c]=0;if(count(giv,H,V,2)!==1)A[r][c]=v}
+const extra=[6,2,0][level];for(const k of shuf(removed).slice(0,extra))giv[k/N|0][k%N]=sol[k/N|0][k%N];
+return {sol,giv,H,V}}
+
+const $=i=>document.getElementById(i),bd=$('bd');
+let S=null,undo=[],timer=null,best={};
+try{best=JSON.parse(localStorage.getItem('ucelement-best')||'{}')}catch(e){}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('ic3').innerHTML=ICON[1]+ICON[2]+ICON[3];
+function showBest(){for(const l of [0,1,2])$('b'+l).textContent=best[l]!=null?fmt(best[l]):'–'}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+function build(){
+ bd.querySelectorAll('.c,.m').forEach(e=>e.remove());
+ const cells=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)cells.push(`<button class="c${S.giv[r][c]?' g':''}" id="c${r}${c}" data-r="${r}" data-c="${c}" aria-label="Satır ${r+1}, sütun ${c+1}"></button>`);
+ const marks=[];
+ const pos=(r,c,t)=>t==='h'?`left:calc(${c+1}*(var(--cs) + var(--gap)) - var(--gap)/2);top:calc(${r}*(var(--cs) + var(--gap)) + var(--cs)/2)`:`left:calc(${c}*(var(--cs) + var(--gap)) + var(--cs)/2);top:calc(${r+1}*(var(--cs) + var(--gap)) - var(--gap)/2)`;
+ for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)if(S.H[r][c])marks.push(`<span class="m" id="h${r}${c}" style="${pos(r,c,'h')}">${S.H[r][c]===1?'=':'×'}</span>`);
+ for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)if(S.V[r][c])marks.push(`<span class="m" id="v${r}${c}" style="${pos(r,c,'v')}">${S.V[r][c]===1?'=':'×'}</span>`);
+ bd.insertAdjacentHTML('beforeend',cells.join('')+marks.join(''));
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)paint(r,c,false);
+ check();
+}
+function paint(r,c,anim){const e=$('c'+r+c),v=S.cur[r][c];e.innerHTML=v?ICON[v]:'';e.classList.toggle('pop',!!anim&&!!v);e.setAttribute('aria-label',`Satır ${r+1}, sütun ${c+1}: ${v?NAME[v]:'boş'}`);e.classList.toggle('hint',!!S.hint?.[r*N+c])}
+function check(){
+ const bad=new Set();
+ for(let i=0;i<N;i++)for(let v=1;v<4;v++){
+  const rw=[],cl=[];for(let j=0;j<N;j++){if(S.cur[i][j]===v)rw.push(i*N+j);if(S.cur[j][i]===v)cl.push(j*N+i)}
+  if(rw.length>2)rw.forEach(k=>bad.add(k));if(cl.length>2)cl.forEach(k=>bad.add(k))}
+ const mk=(id,m,a,b,ka,kb)=>{const e=$(id);if(!e)return;const x=m&&a&&b&&(m===1?a!==b:a===b);e.classList.toggle('bad',!!x);if(x){bad.add(ka);bad.add(kb)}};
+ for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)mk('h'+r+c,S.H[r][c],S.cur[r][c],S.cur[r][c+1],r*N+c,r*N+c+1);
+ for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)mk('v'+r+c,S.V[r][c],S.cur[r][c],S.cur[r+1][c],r*N+c,(r+1)*N+c);
+ for(let k=0;k<N*N;k++)$('c'+(k/N|0)+(k%N)).classList.toggle('bad',bad.has(k));
+ const filled=S.cur.flat().filter(x=>x).length;
+ $('st').textContent=`${filled}/36`;
+ if(filled===36&&!bad.size&&!S.done)win();
+}
+function win(){S.done=true;stop();const l=S.level;let rec='';if(!S.hints&&(best[l]==null||S.t<best[l])){best[l]=S.t;rec=' · Yeni rekor!';try{localStorage.setItem('ucelement-best',JSON.stringify(best))}catch(e){}showBest()}
+ $('wt').textContent=`Süre ${fmt(S.t)}${S.hints?` · ${S.hints} ipucu`:''}${rec}`;$('win').classList.add('on');save()}
+function tick(){$('tm').textContent='⏱ '+fmt(S.t)}
+function start(){stop();timer=setInterval(()=>{if(document.hidden||S.done)return;S.t++;tick();if(S.t%5===0)save()},1000)}
+function stop(){clearInterval(timer)}
+function setLevelUI(){for(const l of [0,1,2])$('l'+l).setAttribute('aria-pressed',S&&S.level===l?'true':'false')}
+function newGame(level){
+ $('busy').classList.add('on');$('win').classList.remove('on');
+ setTimeout(()=>{const p=make(level);S={level,sol:p.sol,giv:p.giv,H:p.H,V:p.V,cur:p.giv.map(r=>r.slice()),t:0,hints:0,hint:{},done:false};undo=[];
+  $('busy').classList.remove('on');setLevelUI();build();tick();start();save()},30);
+}
+function setCell(r,c,v,anim){undo.push([r,c,S.cur[r][c]]);S.cur[r][c]=v;paint(r,c,anim);check();save()}
+bd.addEventListener('click',e=>{const b=e.target.closest('.c');if(!b||S.done)return;const r=+b.dataset.r,c=+b.dataset.c;if(S.giv[r][c])return;if(S.hint)delete S.hint[r*N+c];setCell(r,c,(S.cur[r][c]+1)%4,true)});
+bd.addEventListener('contextmenu',e=>{const b=e.target.closest('.c');if(!b)return;e.preventDefault();if(S.done)return;const r=+b.dataset.r,c=+b.dataset.c;if(S.giv[r][c])return;if(S.hint)delete S.hint[r*N+c];setCell(r,c,(S.cur[r][c]+3)%4,true)});
+$('un').onclick=()=>{if(S.done)return;const u=undo.pop();if(!u)return;const[r,c,v]=u;S.cur[r][c]=v;paint(r,c,false);check();save()};
+$('cl').onclick=()=>{if(S.done)return;S.cur=S.giv.map(r=>r.slice());S.hint={};undo=[];build();save()};
+$('hn').onclick=()=>{if(S.done)return;const opts=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(S.cur[r][c]!==S.sol[r][c])opts.push([r,c,S.cur[r][c]?0:1]);if(!opts.length)return;
+ const wrong=opts.filter(o=>!o[2]),pick=(wrong.length?wrong:opts)[Math.floor(Math.random()*(wrong.length||opts.length))];
+ const[r,c]=pick;S.hints++;S.hint=S.hint||{};S.hint[r*N+c]=1;setCell(r,c,S.sol[r][c],true)};
+$('nw').onclick=()=>newGame(S?S.level:0);$('again').onclick=()=>newGame(S.level);
+for(const l of [0,1,2])$('l'+l).onclick=()=>newGame(l);
+showBest();
+const boot=d=>{if(d&&d.sol){S=d;S.hint=S.hint||{};setLevelUI();build();tick();if(S.done){$('wt').textContent='Süre '+fmt(S.t);$('win').classList.add('on')}else start()}else newGame(0)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script></body></html>
